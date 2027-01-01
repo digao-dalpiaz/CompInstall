@@ -14,9 +14,12 @@
 
 ## What's New
 
-- 01/01/2027 (Version 2.7)
+- 01/01/2027 (Version 3.0)
 
   - Added support for Delphi 13 Florence.
+  - Added package compilation targets for Win64 Modern, Linux 64-bit, Android 32-bit and 64-bit, iOS 64-bit, and macOS 64-bit.
+  - Added INI version 3 with a `Platforms` setting and kept compatibility with older INI versions.
+  - Removed the `Packages` setting; package sections are detected automatically by their `P_` prefix.
 
 - 02/20/2024 (Version 2.6)
 
@@ -115,7 +118,7 @@ Place **CompInstall.exe** and **CompInstall.ini** in your component's root folde
 
 **Package settings**
 
-For each package, add a section whose name is the package name prefixed with `P_`, in the required build order. Do not include file extensions. For example:
+Add a section for each package, in the required build order. The installer detects package sections by the `P_` prefix. Do not include file extensions in section names. For example:
 
 `[P_MyPackage]`
 
