@@ -66,6 +66,7 @@ begin
       Add('21.0', '10.4', 'Delphi 10.4 Sydney');
       Add('22.0', '11', 'Delphi 11 Alexandria');
       Add('23.0', '12', 'Delphi 12 Athens');
+      Add('37.0', '13', 'Delphi 13 Florence');
     end;
   finally
     R.Free;
