@@ -14,7 +14,7 @@
 
 ## What's New
 
-- 01/01/2027
+- 01/01/2027 (Version 2.7)
 
   - Added support for Delphi 13 Florence.
 
