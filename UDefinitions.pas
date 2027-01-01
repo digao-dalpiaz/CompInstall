@@ -31,6 +31,7 @@ type
   public
     Name: string;
     Path: string;
+    DelphiVersions: string;
     Platforms: TList<Integer>;
     PublishFiles: TStringList;
     Install: Boolean;
@@ -127,6 +128,7 @@ begin
 
         P.Name := Sec.Substring(2);
         P.Path := Ini.ReadString(Sec, 'Path', '');
+        P.DelphiVersions := Ini.ReadString(Sec, 'DelphiVersions', '');
         if IniVersion < 3 then
         begin
           P.Platforms.Add(0); //win32

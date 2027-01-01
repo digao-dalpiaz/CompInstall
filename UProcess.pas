@@ -2,18 +2,19 @@ unit UProcess;
 
 interface
 
-uses System.Classes, Vcl.Graphics, UDefinitions;
+uses System.Classes, Vcl.Graphics, UDefinitions, UDelphiVersionCombo;
 
 type
   TProcess = class(TThread)
   public
     constructor Create(D: TDefinitions;
-      const InternalDelphiVersionKey: string; Platforms: TArray<Integer>);
+      DelphiVersion: TDelphiVersionItem;
+      Platforms: TArray<Integer>);
   protected
     procedure Execute; override;
   private
     D: TDefinitions;
-    InternalDelphiVersionKey: string;
+    DelphiVersion: TDelphiVersionItem;
     Platforms: TArray<Integer>;
 
     MSBuildExe: string;
@@ -44,13 +45,14 @@ const
   COMPILING_ERROR_VERSION_NOT_SUPORTED = 'This version of the product does not support command line compiling';
 
 constructor TProcess.Create(D: TDefinitions;
-      const InternalDelphiVersionKey: string; Platforms: TArray<Integer>);
+      DelphiVersion: TDelphiVersionItem;
+      Platforms: TArray<Integer>);
 begin
   inherited Create(True);
   FreeOnTerminate := True;
 
   Self.D := D;
-  Self.InternalDelphiVersionKey := InternalDelphiVersionKey;
+  Self.DelphiVersion := DelphiVersion;
   Self.Platforms := Platforms;
 end;
 
@@ -99,7 +101,7 @@ begin
   R := TRegistry.Create;
   try
     R.RootKey := HKEY_CURRENT_USER;
-    if not R.OpenKeyReadOnly(BDS_KEY+'\'+InternalDelphiVersionKey) then
+    if not R.OpenKeyReadOnly(BDS_KEY+'\'+DelphiVersion.InternalNumber) then
       raise Exception.Create('Main registry of Delphi version not found');
 
     aRootDir := R.ReadString('RootDir');
@@ -120,6 +122,9 @@ begin
 
   for P in D.Packages do
   begin
+    if (P.DelphiVersions <> '') and not HasInList(DelphiVersion.IniVersion, P.DelphiVersions) then
+      Continue;
+
     for PlatformIndex in Platforms do
       if P.SupportsPlatform(PlatformIndex) then
         CompilePackage(P, aBat, PLATFORM_INFO[PlatformIndex].MSBuildName);
@@ -200,7 +205,7 @@ procedure TProcess.AddLibrary;
   begin
     Log('Add library path to '+aPlatform);
 
-    Key := BDS_KEY+'\'+InternalDelphiVersionKey+'\Library\'+aPlatform;
+    Key := BDS_KEY+'\'+DelphiVersion.InternalNumber+'\Library\'+aPlatform;
     Dir := GetOutputPath(aPlatform);
 
     R := TRegistry.Create;
@@ -243,12 +248,12 @@ var
 begin
   FS := TFormatSettings.Create;
   FS.DecimalSeparator := '.';
-  if StrToFloat(InternalDelphiVersionKey, FS)<=12 then //Delphi XE5 or below
+  if StrToFloat(DelphiVersion.InternalNumber, FS)<=12 then //Delphi XE5 or below
     PublicPrefix := 'RAD Studio'
   else
     PublicPrefix := 'Embarcadero\Studio';
 
-  BplDir := TPath.Combine(GetPublicDocs, PublicPrefix+'\'+InternalDelphiVersionKey+'\Bpl');
+  BplDir := TPath.Combine(GetPublicDocs, PublicPrefix+'\'+DelphiVersion.InternalNumber+'\Bpl');
 
   if not DirectoryExists(BplDir) then
     raise Exception.CreateFmt('Public Delphi folder not found at: %s', [BplDir]);
@@ -269,7 +274,7 @@ begin
   try
     R.RootKey := HKEY_CURRENT_USER;
 
-    if not R.OpenKey(BDS_KEY+'\'+InternalDelphiVersionKey+'\Known Packages', False) then
+    if not R.OpenKey(BDS_KEY+'\'+DelphiVersion.InternalNumber+'\Known Packages', False) then
       raise Exception.Create('Know Packages registry section not found');
 
     R.WriteString(TPath.Combine(BplDir, aPackage+'.bpl'), D.CompName);

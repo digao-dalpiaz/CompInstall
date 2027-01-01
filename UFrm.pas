@@ -198,7 +198,7 @@ begin
     Refresh;
 
     P := TProcess.Create(D,
-      TDelphiVersionItem(EdDV.Items.Objects[EdDV.ItemIndex]).InternalNumber,
+      TDelphiVersionItem(EdDV.Items.Objects[EdDV.ItemIndex]),
       Platforms.ToArray);
     P.Start;
   finally

@@ -124,6 +124,8 @@ Add a section for each package, in the required build order. The installer detec
 
 `Path` (optional) = A path, relative to the component root folder, that contains the package project. If omitted, the package project must be in the component root folder.
 
+`DelphiVersions` (optional) = A semicolon-separated list of Delphi versions supported by this package, using the same values as `[General] DelphiVersions`. When omitted, the package is used for every configured Delphi version. For example, `DelphiVersions=11;12;13` limits the package to Delphi 11, 12, and 13.
+
 `Platforms` (required) = A semicolon-separated list of targets supported by this package. Use `win32`, `win64`, `win64modern`, `linux64`, `android32`, `android64`, `ios64`, and/or `macos64`. The installer enables and checks a target when at least one package lists that platform. Targets not listed by any package remain visible but disabled. A selected target still requires its compiler/platform support to be installed in Delphi.
 
 `PublishFiles` (optional) = A semicolon-separated list of files, relative to the component root folder, to copy to the output folder. This is usually used for runtime DFM files and resource files. Files are copied by filename, so files with the same name will overwrite one another.
