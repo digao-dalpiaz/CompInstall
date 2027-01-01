@@ -32,10 +32,6 @@ object Frm: TFrm
     ReadOnly = True
     ScrollBars = ssVertical
     TabOrder = 1
-    ExplicitLeft = 8
-    ExplicitTop = 184
-    ExplicitWidth = 849
-    ExplicitHeight = 393
   end
   object TopBox: TPanel
     Left = 0
@@ -128,6 +124,7 @@ object Frm: TFrm
         TabOrder = 0
       end
       object CkWin64: TCheckBox
+        Tag = 1
         Left = 16
         Top = 48
         Width = 153
@@ -136,14 +133,16 @@ object Frm: TFrm
         TabOrder = 1
       end
       object CkWin64M: TCheckBox
+        Tag = 2
         Left = 16
         Top = 72
         Width = 153
         Height = 17
-        Caption = 'Windows 64-bit M odern'
+        Caption = 'Windows 64-bit Modern'
         TabOrder = 2
       end
       object CkLinux: TCheckBox
+        Tag = 3
         Left = 184
         Top = 72
         Width = 153
@@ -152,6 +151,7 @@ object Frm: TFrm
         TabOrder = 3
       end
       object CkAndoid32: TCheckBox
+        Tag = 4
         Left = 184
         Top = 24
         Width = 153
@@ -160,6 +160,7 @@ object Frm: TFrm
         TabOrder = 4
       end
       object CkAndroid64: TCheckBox
+        Tag = 5
         Left = 184
         Top = 48
         Width = 153
@@ -168,6 +169,7 @@ object Frm: TFrm
         TabOrder = 5
       end
       object CkIOS: TCheckBox
+        Tag = 6
         Left = 352
         Top = 24
         Width = 153
@@ -176,6 +178,7 @@ object Frm: TFrm
         TabOrder = 6
       end
       object CkMac: TCheckBox
+        Tag = 7
         Left = 352
         Top = 48
         Width = 153
