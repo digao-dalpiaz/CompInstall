@@ -2,7 +2,7 @@
 
 # Component Installer
 
-## Delphi app utility to auto-install component packages into IDE.
+## A Delphi utility for automatically installing component packages in the IDE
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/C0C53LVFN)
 
@@ -16,139 +16,139 @@
 
 - 01/01/2027
 
-  - Delphi 13 Florence support.
+  - Added support for Delphi 13 Florence.
 
 - 02/20/2024 (Version 2.6)
 
-  - Delphi 12 support.
-  - New ini properties: IniVersion, OutputPath and Package\Path
-  - PublishFiles now supports sub-folder.
-  - Clear all files and sub-folders when updating from GitHub.
-  - Detect unsupported compiler.
+  - Added support for Delphi 12.
+  - Added the `IniVersion`, `OutputPath`, and package `Path` settings.
+  - Added support for subfolders in `PublishFiles` paths.
+  - GitHub updates now remove existing files and subfolders before extracting the update.
+  - Added a check for unsupported compilers.
 
 <details>
-  <summary>Click here to view the entire changelog</summary>
+  <summary>Click to view the full changelog</summary>
 
 - 09/12/2021 (Version 2.5)
 
-   - Delphi 11 support.
+  - Added support for Delphi 11.
 
 - 03/25/2021 (Version 2.4)
 
-   - As it is not a good practice to embed the Component Installer EXE in the GitHub component sources, the update of the GitHub repository has been modified to not update the Component Installer EXE, but only the configured component sources.
-   - Removed backup functionality in GitHub auto-update.
+  - Changed GitHub auto-update to preserve `CompInstall.exe` and `CompInstall.ini` while replacing the other visible contents of the component folder with files from the latest release.
+  - Removed the GitHub auto-update backup feature.
 
 - 02/01/2021 (Version 2.3)
 
-   - Fixed sub-folders creation (missing) when extracting files on GitHub update.
-   - New backup folder on GitHub update (actual folder will be renamed using date and time sufix).
+  - Fixed the creation of subfolders when extracting files during a GitHub update.
+  - Added a backup folder for GitHub updates. The current folder is renamed with the date and time.
 
 - 12/18/2020 (Version 2.2)
 
-   - Fixed call to rsvars.bat when Delphi is installed in a path containing spaces characters.
+  - Fixed the `rsvars.bat` call when Delphi is installed in a path containing spaces.
 
 - 10/31/2020 (Version 2.1)
 
-   - Included Delphi 10.4 Sydney support.
-   - Implemented verification of the 64-bit Delphi compiler existence when the 64-bit flag was set.
+  - Added support for Delphi 10.4 Sydney.
+  - Added a check that the 64-bit Delphi compiler exists when 64-bit compilation is enabled.
 
 - 10/26/2020 (Version 2.0)
 
-   - Compilation process now uses thread.
-   - GitHub auto-update supporting.
+  - Moved the compilation process to a thread.
+  - Added GitHub auto-update support.
 
 - 05/03/2020 (Version 1.2)
 
-   - Fixed RegisterBPL method because Delphi XE5 or below use "RAD Studio" public folder instead "Embarcadero\Studio".
+  - Fixed BPL registration. Delphi XE5 and earlier use the `RAD Studio` public folder instead of `Embarcadero\Studio`.
 
 - 02/15/2019 (Version 1.1)
 
-   - Removed Allow64bit parameter in the General section. The app will detect this parameter automatically when appears at any package parameter.
-   
+  - Removed the `Allow64bit` setting from the `[General]` section. The app now detects it in package settings.
+
 </details>
 
 ## Description
 
-This app allows you to distribute your Delphi component without having to do a long task list to manually install the component into IDE (*when you are providing component sources, of course*).
+This app helps you distribute Delphi components by automating the steps needed to compile and install component packages in the IDE. It is intended for components distributed with their source code.
 
-In addition, if the component is hosted on GitHub, you can indicate the path of the repository and the application will check for updates directly in the repository's Releases.
+If the component is hosted on GitHub, you can also specify its repository. When the app starts, it checks the repository's latest release and offers to update the component files when the release version differs from the configured version.
 
 ## Features
 
-- Detects all Delphi versions installed and allows programmer to choose which IDE to install.
-- Compiles packages generating BPL files.
-- Installs packages into IDE.
-- Registers paths into Library Path.
-- Copies required resource files to compiled folder (.dfm, .res, ...).
-- Updates component hosted at GitHub automatically.
-- Supports 32 bits and 64 bits compilation.
+- Detects supported Delphi versions installed on the computer and lets you choose an IDE.
+- Compiles packages and generates BPL files.
+- Registers design-time packages with the IDE.
+- Adds component output folders to the Delphi Library Path.
+- Copies specified resource files, such as DFM and RES files, to the output folder.
+- Checks for component updates on GitHub.
+- Supports 32-bit and 64-bit package compilation.
 
 ## How to use
 
-You need only to create an Ini file called **CompInstall.ini** and write parameters to the app.
+Create an INI file named **CompInstall.ini** and add the settings described below.
 
-Then put the **CompInstall.exe** and **CompInstall.ini** into your component package directory and be happy. :wink:
+Place **CompInstall.exe** and **CompInstall.ini** in your component's root folder, then run the app.
 
-> Note: This app requires MSBUILD, which is present at .NET Framework 2.0, 3.5 and 4.0. When the app launch, it will verify if any MSBUILD is available.
+> Note: The app requires MSBuild. It looks for MSBuild installed with the .NET Framework.
 
 ## CompInstall.ini structure
 
 **`[Template]` section**
 
-`IniVersion` (required) = Version of ini structure (**Current version = 2**)
+`IniVersion` (required) = The version of the INI structure. The current version is `2`.
 
-> If ini version is higher than current app supported version, the app will display an error message and block installation.
+> If `IniVersion` is greater than the version supported by the app, the app displays an error and stops loading the configuration.
 
 **`[General]` section**
 
-`Name` (required) = Component name displayed at install form and registered into Delphi Packages.
+`Name` (required) = The component name shown in the installer and used when registering design-time packages with Delphi.
 
-`Version` (required) = Component version displayed at install form and used by GitHub auto-update control (if enabled).
+`Version` (required) = The component version shown in the installer and compared with the latest GitHub release when auto-update is enabled.
 
-`DelphiVersions` (required) = It's a list splitted by ";" with all Delphi versions supported by the component. According to Delphi versions installed in Windows and combining with this parameter, a combobox in the install form will list all possible Delphi versions.
+`DelphiVersions` (required) = A semicolon-separated list of Delphi versions supported by the component. The installer shows versions that are both listed here and detected on the computer.
 
-> Supported values: 2005;2006;2007;2009;2010;XE;XE2;XE3;XE4;XE5;XE6;XE7;XE8;10;10.1;10.2;10.3;10.4;11;12;13
+> Supported values: `2005;2006;2007;2009;2010;XE;XE2;XE3;XE4;XE5;XE6;XE7;XE8;10;10.1;10.2;10.3;10.4;11;12;13`
 
-`Packages` (required) = It's a list splitted by ";" with packages to be compiled, in correct order. Just type the package name without the file extension.
+`Packages` (required) = A semicolon-separated list of package names to compile, in the required build order. Do not include file extensions.
 
-`AddLibrary` (optional) = 0 or 1. When 1, the path of release folders of component will be registered into Delphi library path.
+`AddLibrary` (optional) = `0` or `1`. Set to `1` to add the component's output folders to the Delphi Library Path.
 
-`OutputPath` (optional) = Relative folder where compiled files are stored (must be the same configured in package settings). You can use `{PLATFORM}` and `{CONFIG}` variables. Default value is: `{PLATFORM}\{CONFIG}` (By now, {CONFIG} is always "Release").
+`OutputPath` (optional) = A path, relative to the component root folder, where compiled files are stored. It should match the output path configured in the package projects. You can use `{PLATFORM}` and `{CONFIG}`. The default is `{PLATFORM}\{CONFIG}`; `{CONFIG}` is always `Release`.
 
-**Package section**
+**Package settings**
 
-To specify package parameters, create a section with the name of the package with the `P_` prefix, like:
+For each package, add a section whose name is the package name prefixed with `P_`. For example:
 
 `[P_MyPackage]`
 
-`Path` (optional) = Relative folder where package file is. If blank, package must be at component root folder.
+`Path` (optional) = A path, relative to the component root folder, that contains the package project. If omitted, the package project must be in the component root folder.
 
-`Allow64bit` (optional) = 0 or 1. When 1, specify this package to be compiled twice, with 32-bit and 64-bit versions. Remember to create this platform at Delphi Project Manager, otherwise the 64-bit compilation will fail.
+`Allow64bit` (optional) = `0` or `1`. Set to `1` to include this package in 64-bit builds. The package project must include the Win64 platform in the Delphi Project Manager, or the 64-bit build will fail.
 
-If any package has this option enabled, it will be display a checkbox allowing install 64-bit version of component (the checkbox starts checked by default).
+If at least one package has `Allow64bit=1`, the installer shows a checkbox for 64-bit compilation. It is checked by default.
 
-`PublishFiles` (optional) = It's a list splitted by ";" with all files you want to copy into release folders (usually DFM form files used at runtime and resource files).
+`PublishFiles` (optional) = A semicolon-separated list of files, relative to the component root folder, to copy to the output folder. This is usually used for runtime DFM files and resource files. Files are copied by filename, so files with the same name will overwrite one another.
 
-`Install` (optional) = 0 or 1. When 1, this package will be installed into Delphi IDE. You need to set this option for design-time packages when you want to register components into Delphi IDE.
+`Install` (optional) = `0` or `1`. Set to `1` for a design-time package that should be registered with the Delphi IDE.
 
-> Note: The app compiles your component using always **Release** target.
+> Note: The app always builds packages using the **Release** configuration.
 
 **`[GitHub]` section**
 
-`Repository` (optional) = Allows you to specify a GitHub repository (syntax: `GitHub account`/`Repository name`), so when app starts, it will check for component update using GitHub API, reading the latest existing release and comparing its version with current version. If the versions don't match, a dialog will be displayed asking if you want to auto-update files.
+`Repository` (optional) = A GitHub repository in the format `account/repository`. When the app starts, it checks the repository's latest release. If its version differs from the configured `Version`, the app asks whether to update the component files.
 
 ### Example
 
-In this example, there are two Delphi packages (DamPackage and DamDesignPackage). The design-time package (DamDesignPackage) is configured to install into Delphi IDE. The runtime package (DamPackage) is configured to copy dfm form file and resource file to release folder.
+This example configures two packages: `DamPackage` and `DamDesignPackage`. The design-time package is registered with the IDE. The runtime package publishes a DFM file and a resource file to the output folder.
 
-```
+```ini
 [Template]
 IniVersion=2
 
 [General]
 Name=Dam Component
 Version=1.0
-DelphiVersions=XE2;XE3;XE4;XE5;XE6;XE7;XE8;10;10.1;10.2;10.3;10.4
+DelphiVersions=XE2;XE3;XE4;XE5;XE6;XE7;XE8;10;10.1;10.2;10.3;10.4;11;12;13
 Packages=DamPackage;DamDesignPackage
 AddLibrary=1
 OutputPath=Library\{PLATFORM}\{CONFIG}
@@ -162,4 +162,4 @@ PublishFiles=DamDialog.dfm;Resources\Dam_Resource.res
 Install=1
 ```
 
-**Check my Delphi components here at GitHub and find CompInstall.ini file to see others usage examples.**
+**Find more examples in the `CompInstall.ini` files in my Delphi component repositories on GitHub.**
