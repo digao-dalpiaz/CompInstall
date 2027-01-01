@@ -81,7 +81,7 @@ If the component is hosted on GitHub, you can also specify its repository. When 
 - Adds component output folders to the Delphi Library Path.
 - Copies specified resource files, such as DFM and RES files, to the output folder.
 - Checks for component updates on GitHub.
-- Supports 32-bit and 64-bit package compilation.
+- Supports package compilation for the selected Windows, Linux, Android, iOS, and macOS targets available in the chosen Delphi version.
 
 ## How to use
 
@@ -95,7 +95,7 @@ Place **CompInstall.exe** and **CompInstall.ini** in your component's root folde
 
 **`[Template]` section**
 
-`IniVersion` (required) = The version of the INI structure. The current version is `2`.
+`IniVersion` (required) = The version of the INI structure. The current version is `3`.
 
 > If `IniVersion` is greater than the version supported by the app, the app displays an error and stops loading the configuration.
 
@@ -109,23 +109,19 @@ Place **CompInstall.exe** and **CompInstall.ini** in your component's root folde
 
 > Supported values: `2005;2006;2007;2009;2010;XE;XE2;XE3;XE4;XE5;XE6;XE7;XE8;10;10.1;10.2;10.3;10.4;11;12;13`
 
-`Packages` (required) = A semicolon-separated list of package names to compile, in the required build order. Do not include file extensions.
-
 `AddLibrary` (optional) = `0` or `1`. Set to `1` to add the component's output folders to the Delphi Library Path.
 
 `OutputPath` (optional) = A path, relative to the component root folder, where compiled files are stored. It should match the output path configured in the package projects. You can use `{PLATFORM}` and `{CONFIG}`. The default is `{PLATFORM}\{CONFIG}`; `{CONFIG}` is always `Release`.
 
 **Package settings**
 
-For each package, add a section whose name is the package name prefixed with `P_`. For example:
+For each package, add a section whose name is the package name prefixed with `P_`, in the required build order. Do not include file extensions. For example:
 
 `[P_MyPackage]`
 
 `Path` (optional) = A path, relative to the component root folder, that contains the package project. If omitted, the package project must be in the component root folder.
 
-`Allow64bit` (optional) = `0` or `1`. Set to `1` to include this package in 64-bit builds. The package project must include the Win64 platform in the Delphi Project Manager, or the 64-bit build will fail.
-
-If at least one package has `Allow64bit=1`, the installer shows a checkbox for 64-bit compilation. It is checked by default.
+`Platforms` (required) = A semicolon-separated list of targets supported by this package. Use `win32`, `win64`, `win64modern`, `linux64`, `android32`, `android64`, `ios64`, and/or `macos64`. The installer enables and checks a target when at least one package lists that platform. Targets not listed by any package remain visible but disabled. A selected target still requires its compiler/platform support to be installed in Delphi.
 
 `PublishFiles` (optional) = A semicolon-separated list of files, relative to the component root folder, to copy to the output folder. This is usually used for runtime DFM files and resource files. Files are copied by filename, so files with the same name will overwrite one another.
 
@@ -143,22 +139,22 @@ This example configures two packages: `DamPackage` and `DamDesignPackage`. The d
 
 ```ini
 [Template]
-IniVersion=2
+IniVersion=3
 
 [General]
 Name=Dam Component
 Version=1.0
 DelphiVersions=XE2;XE3;XE4;XE5;XE6;XE7;XE8;10;10.1;10.2;10.3;10.4;11;12;13
-Packages=DamPackage;DamDesignPackage
 AddLibrary=1
 OutputPath=Library\{PLATFORM}\{CONFIG}
 
 [P_DamPackage]
 Path=Source\Code
-Allow64bit=1
+Platforms=win32;win64
 PublishFiles=DamDialog.dfm;Resources\Dam_Resource.res
 
 [P_DamDesignPackage]
+Platforms=win32;win64
 Install=1
 ```
 
