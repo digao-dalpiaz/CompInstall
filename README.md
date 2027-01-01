@@ -14,6 +14,10 @@
 
 ## What's New
 
+- 01/01/2027
+
+  - Delphi 13 Florence support.
+
 - 02/20/2024 (Version 2.6)
 
   - Delphi 12 support.
@@ -103,7 +107,7 @@ Then put the **CompInstall.exe** and **CompInstall.ini** into your component pac
 
 `DelphiVersions` (required) = It's a list splitted by ";" with all Delphi versions supported by the component. According to Delphi versions installed in Windows and combining with this parameter, a combobox in the install form will list all possible Delphi versions.
 
-> Supported values: 2005;2006;2007;2009;2010;XE;XE2;XE3;XE4;XE5;XE6;XE7;XE8;10;10.1;10.2;10.3;10.4;11;12
+> Supported values: 2005;2006;2007;2009;2010;XE;XE2;XE3;XE4;XE5;XE6;XE7;XE8;10;10.1;10.2;10.3;10.4;11;12;13
 
 `Packages` (required) = It's a list splitted by ";" with packages to be compiled, in correct order. Just type the package name without the file extension.
 
