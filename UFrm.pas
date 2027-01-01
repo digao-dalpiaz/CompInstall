@@ -23,7 +23,6 @@ type
     EdCompName: TEdit;
     LbDelphiVersion: TLabel;
     EdDV: TComboBox;
-    Ck64bit: TCheckBox;
     LbInstallLog: TLabel;
     BtnInstall: TBitBtn;
     BtnExit: TBitBtn;
@@ -32,6 +31,15 @@ type
     LbDigaoDalpiaz: TLinkLabel;
     LbComponentVersion: TLabel;
     EdCompVersion: TEdit;
+    GroupBox1: TGroupBox;
+    CkWin32: TCheckBox;
+    CkWin64: TCheckBox;
+    CkWin64M: TCheckBox;
+    CkLinux: TCheckBox;
+    CkAndoid32: TCheckBox;
+    CkAndroid64: TCheckBox;
+    CkIOS: TCheckBox;
+    CkMac: TCheckBox;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure BtnExitClick(Sender: TObject);

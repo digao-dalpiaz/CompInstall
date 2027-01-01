@@ -39,11 +39,11 @@ object Frm: TFrm
     Caption = 'Installation Log'
   end
   object LbVersion: TLabel
-    Left = 726
-    Top = 16
+    Left = 727
+    Top = 21
     Width = 123
     Height = 13
-    Caption = 'Component Installer 2.6'
+    Caption = 'Component Installer 2.7'
     Font.Charset = ANSI_CHARSET
     Font.Color = clGreen
     Font.Height = -11
@@ -81,16 +81,6 @@ object Frm: TFrm
     Height = 21
     Style = csDropDownList
     TabOrder = 3
-  end
-  object Ck64bit: TCheckBox
-    Left = 272
-    Top = 80
-    Width = 137
-    Height = 17
-    Caption = 'Install 64-bit support'
-    Checked = True
-    State = cbChecked
-    TabOrder = 4
   end
   object BtnInstall: TBitBtn
     Left = 320
@@ -210,7 +200,7 @@ object Frm: TFrm
       FFC080FFC080FF929596899396819195788F95708C95708C95788F9581919589
       9396929596C080FFC080FFC080FFC080FFC080FFC080FFC080FF}
     NumGlyphs = 2
-    TabOrder = 6
+    TabOrder = 5
     OnClick = BtnInstallClick
   end
   object BtnExit: TBitBtn
@@ -331,11 +321,11 @@ object Frm: TFrm
       78807A78807A78807A78807A78807A78807A78807A78807A78807A78807A7888
       8483C080FFC080FFC080FFC080FFC080FFC080FFC080FFC080FF}
     NumGlyphs = 2
-    TabOrder = 7
+    TabOrder = 6
     OnClick = BtnExitClick
   end
   object M: TRichEdit
-    Left = 16
+    Left = 25
     Top = 128
     Width = 841
     Height = 410
@@ -349,7 +339,7 @@ object Frm: TFrm
     ParentFont = False
     ReadOnly = True
     ScrollBars = ssVertical
-    TabOrder = 5
+    TabOrder = 4
   end
   object LbDigaoDalpiaz: TLinkLabel
     Left = 774
@@ -371,5 +361,77 @@ object Frm: TFrm
     Color = clBtnFace
     ReadOnly = True
     TabOrder = 1
+  end
+  object GroupBox1: TGroupBox
+    Left = 272
+    Top = 59
+    Width = 345
+    Height = 126
+    Caption = 'Target platforms'
+    TabOrder = 7
+    object CkWin32: TCheckBox
+      Left = 16
+      Top = 25
+      Width = 145
+      Height = 17
+      Caption = 'Windows 32-bit'
+      TabOrder = 0
+    end
+    object CkWin64: TCheckBox
+      Left = 16
+      Top = 48
+      Width = 145
+      Height = 17
+      Caption = 'Windows 64-bit'
+      TabOrder = 1
+    end
+    object CkWin64M: TCheckBox
+      Left = 16
+      Top = 71
+      Width = 145
+      Height = 17
+      Caption = 'Windows 64-bit M odern'
+      TabOrder = 2
+    end
+    object CkLinux: TCheckBox
+      Left = 16
+      Top = 94
+      Width = 145
+      Height = 17
+      Caption = 'Linux 64-bit'
+      TabOrder = 3
+    end
+    object CkAndoid32: TCheckBox
+      Left = 176
+      Top = 25
+      Width = 145
+      Height = 17
+      Caption = 'Android 32-bit'
+      TabOrder = 4
+    end
+    object CkAndroid64: TCheckBox
+      Left = 176
+      Top = 48
+      Width = 145
+      Height = 17
+      Caption = 'Android 64-bit'
+      TabOrder = 5
+    end
+    object CkIOS: TCheckBox
+      Left = 176
+      Top = 71
+      Width = 145
+      Height = 17
+      Caption = 'iOS 64-bit'
+      TabOrder = 6
+    end
+    object CkMac: TCheckBox
+      Left = 176
+      Top = 94
+      Width = 145
+      Height = 17
+      Caption = 'macOS 64-bit'
+      TabOrder = 7
+    end
   end
 end
