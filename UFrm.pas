@@ -19,16 +19,10 @@ uses Vcl.Forms, Vcl.ExtCtrls, Vcl.StdCtrls, Vcl.ComCtrls, Vcl.Buttons,
 
 type
   TFrm = class(TForm)
+    M: TRichEdit;
+    TopBox: TPanel;
     LbComponentName: TLabel;
     EdCompName: TEdit;
-    LbDelphiVersion: TLabel;
-    EdDV: TComboBox;
-    LbInstallLog: TLabel;
-    BtnInstall: TBitBtn;
-    BtnExit: TBitBtn;
-    M: TRichEdit;
-    LbVersion: TLabel;
-    LbDigaoDalpiaz: TLinkLabel;
     LbComponentVersion: TLabel;
     EdCompVersion: TEdit;
     GroupBox1: TGroupBox;
@@ -40,9 +34,14 @@ type
     CkAndroid64: TCheckBox;
     CkIOS: TCheckBox;
     CkMac: TCheckBox;
+    LbDelphiVersion: TLabel;
+    EdDV: TComboBox;
+    BtnInstall: TBitBtn;
+    LbVersion: TLabel;
+    LbDigaoDalpiaz: TLinkLabel;
+    LbInstallLog: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
-    procedure BtnExitClick(Sender: TObject);
     procedure BtnInstallClick(Sender: TObject);
     procedure LbDigaoDalpiazLinkClick(Sender: TObject; const Link: string;
       LinkType: TSysLinkType);
@@ -135,11 +134,6 @@ procedure TFrm.LbDigaoDalpiazLinkClick(Sender: TObject; const Link: string;
   LinkType: TSysLinkType);
 begin
   ShellExecute(0, '', PChar(Link), '', '', SW_SHOWNORMAL);
-end;
-
-procedure TFrm.BtnExitClick(Sender: TObject);
-begin
-  Close;
 end;
 
 procedure TFrm.BtnInstallClick(Sender: TObject);
