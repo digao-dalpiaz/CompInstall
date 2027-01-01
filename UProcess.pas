@@ -8,13 +8,13 @@ type
   TProcess = class(TThread)
   public
     constructor Create(D: TDefinitions;
-      const InternalDelphiVersionKey: string; Flag64bit: Boolean);
+      const InternalDelphiVersionKey: string; Platforms: TArray<Integer>);
   protected
     procedure Execute; override;
   private
     D: TDefinitions;
     InternalDelphiVersionKey: string;
-    Flag64bit: Boolean;
+    Platforms: TArray<Integer>;
 
     MSBuildExe: string;
 
@@ -44,14 +44,14 @@ const
   COMPILING_ERROR_VERSION_NOT_SUPORTED = 'This version of the product does not support command line compiling';
 
 constructor TProcess.Create(D: TDefinitions;
-      const InternalDelphiVersionKey: string; Flag64bit: Boolean);
+      const InternalDelphiVersionKey: string; Platforms: TArray<Integer>);
 begin
   inherited Create(True);
   FreeOnTerminate := True;
 
   Self.D := D;
   Self.InternalDelphiVersionKey := InternalDelphiVersionKey;
-  Self.Flag64bit := Flag64bit;
+  Self.Platforms := Platforms;
 end;
 
 procedure TProcess.Execute;
@@ -94,6 +94,7 @@ var
   aBat: string;
 
   P: TPackage;
+  PlatformIndex: Integer;
 begin
   R := TRegistry.Create;
   try
@@ -117,15 +118,11 @@ begin
   if not FileExists(aBat) then
     raise Exception.Create('Internal Delphi batch file "rsvars" not found');
 
-  if Flag64bit and not FileExists(TPath.Combine(aRootDir, 'bin\dcc64.exe')) then
-    raise Exception.Create('Delphi 64 bit compiler not found');
-
   for P in D.Packages do
   begin
-    CompilePackage(P, aBat, 'Win32');
-
-    if Flag64bit and P.Allow64bit then
-      CompilePackage(P, aBat, 'Win64');
+    for PlatformIndex in Platforms do
+      if P.SupportsPlatform(PlatformIndex) then
+        CompilePackage(P, aBat, PLATFORM_INFO[PlatformIndex].MSBuildName);
 
     if P.Install then
       RegisterBPL(P.Name);
@@ -222,11 +219,11 @@ procedure TProcess.AddLibrary;
     end;
   end;
 
+var
+  PlatformIndex: Integer;
 begin
-  AddKey('Win32');
-
-  if Flag64bit then
-    AddKey('Win64');
+  for PlatformIndex in Platforms do
+    AddKey(PLATFORM_INFO[PlatformIndex].MSBuildName);
 end;
 
 function GetPublicDocs: string;

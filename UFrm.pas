@@ -15,7 +15,7 @@ interface
 uses Vcl.Forms, Vcl.ExtCtrls, Vcl.StdCtrls, Vcl.ComCtrls, Vcl.Buttons,
   Vcl.Controls, System.Classes,
   //
-  Vcl.Graphics, UDefinitions;
+  Vcl.Graphics, System.Generics.Collections, UDefinitions;
 
 type
   TFrm = class(TForm)
@@ -25,7 +25,7 @@ type
     EdCompName: TEdit;
     LbComponentVersion: TLabel;
     EdCompVersion: TEdit;
-    GroupBox1: TGroupBox;
+    BoxPlatforms: TGroupBox;
     CkWin32: TCheckBox;
     CkWin64: TCheckBox;
     CkWin64M: TCheckBox;
@@ -37,9 +37,10 @@ type
     LbDelphiVersion: TLabel;
     EdDV: TComboBox;
     BtnInstall: TBitBtn;
+    LbInstallLog: TLabel;
+    BoxDigao: TPanel;
     LbVersion: TLabel;
     LbDigaoDalpiaz: TLinkLabel;
-    LbInstallLog: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure BtnInstallClick(Sender: TObject);
@@ -49,6 +50,7 @@ type
   private
     D: TDefinitions;
     DefLoaded: Boolean;
+    procedure ConfigurePlatformCheckBoxes;
   public
     procedure LoadDefinitions;
 
@@ -100,13 +102,27 @@ begin
 
     TDelphiVersionComboLoader.Load(EdDV, D.DelphiVersions);
 
-    Ck64bit.Visible := D.HasAny64bit;
+    ConfigurePlatformCheckBoxes;
 
     DefLoaded := True;
   except
     on E: Exception do
       Log('Error loading component definitions: '+E.Message, True, clRed);
   end;
+end;
+
+procedure TFrm.ConfigurePlatformCheckBoxes;
+var
+  I: Integer;
+  CheckBox: TCheckBox;
+begin
+  for I := 0 to BoxPlatforms.ControlCount - 1 do
+    if BoxPlatforms.Controls[I] is TCheckBox then
+    begin
+      CheckBox := TCheckBox(BoxPlatforms.Controls[I]);
+      CheckBox.Enabled := D.HasPlatform(CheckBox.Tag);
+      CheckBox.Checked := CheckBox.Enabled;
+    end;
 end;
 
 procedure TFrm.FormCreate(Sender: TObject);
@@ -139,6 +155,9 @@ end;
 procedure TFrm.BtnInstallClick(Sender: TObject);
 var
   P: TProcess;
+  I: Integer;
+  CheckBox: TCheckBox;
+  Platforms: TList<Integer>;
 begin
   if not DefLoaded then
     raise Exception.Create('Component definitions are not loaded');
@@ -159,20 +178,37 @@ begin
     Exit;
   end;
 
-  SetButtons(False);
-  Refresh;
+  Platforms := TList<Integer>.Create;
+  try
+    for I := 0 to BoxPlatforms.ControlCount - 1 do
+      if BoxPlatforms.Controls[I] is TCheckBox then
+      begin
+        CheckBox := TCheckBox(BoxPlatforms.Controls[I]);
+        if CheckBox.Checked then
+          Platforms.Add(CheckBox.Tag);
+      end;
 
-  P := TProcess.Create(D,
-    TDelphiVersionItem(EdDV.Items.Objects[EdDV.ItemIndex]).InternalNumber,
-    Ck64bit.Checked and Ck64bit.Visible);
+    if Platforms.Count = 0 then
+    begin
+      MessageDlg('Select at least one target platform', mtError, [mbOK], 0);
+      Exit;
+    end;
 
-  P.Start;
+    SetButtons(False);
+    Refresh;
+
+    P := TProcess.Create(D,
+      TDelphiVersionItem(EdDV.Items.Objects[EdDV.ItemIndex]).InternalNumber,
+      Platforms.ToArray);
+    P.Start;
+  finally
+    Platforms.Free;
+  end;
 end;
 
 procedure TFrm.SetButtons(bEnabled: Boolean);
 begin
   BtnInstall.Enabled := bEnabled;
-  BtnExit.Enabled := bEnabled;
 end;
 
 end.
