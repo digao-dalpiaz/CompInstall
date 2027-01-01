@@ -306,7 +306,7 @@ object Frm: TFrm
       TabOrder = 4
       OnClick = BtnInstallClick
     end
-    object Panel1: TPanel
+    object BoxDigao: TPanel
       Left = 704
       Top = 8
       Width = 161
