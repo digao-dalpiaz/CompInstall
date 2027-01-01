@@ -41,6 +41,9 @@ object Frm: TFrm
     Align = alTop
     BevelOuter = bvNone
     TabOrder = 0
+    DesignSize = (
+      868
+      185)
     object LbComponentName: TLabel
       Left = 8
       Top = 8
@@ -61,19 +64,6 @@ object Frm: TFrm
       Width = 74
       Height = 13
       Caption = 'Delphi version'
-    end
-    object LbVersion: TLabel
-      Left = 727
-      Top = 21
-      Width = 123
-      Height = 13
-      Caption = 'Component Installer 2.7'
-      Font.Charset = ANSI_CHARSET
-      Font.Color = clGreen
-      Font.Height = -11
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
     end
     object LbInstallLog: TLabel
       Left = 8
@@ -108,7 +98,7 @@ object Frm: TFrm
       ReadOnly = True
       TabOrder = 1
     end
-    object GroupBox1: TGroupBox
+    object BoxPlatforms: TGroupBox
       Left = 8
       Top = 56
       Width = 521
@@ -316,16 +306,36 @@ object Frm: TFrm
       TabOrder = 4
       OnClick = BtnInstallClick
     end
-    object LbDigaoDalpiaz: TLinkLabel
-      Left = 774
-      Top = 40
-      Width = 76
-      Height = 17
-      Caption = 
-        '<a href="https://github.com/digao-dalpiaz/CompInstall">Dig'#227'o Dal' +
-        'piaz</a>'
+    object Panel1: TPanel
+      Left = 704
+      Top = 8
+      Width = 161
+      Height = 49
+      Anchors = [akTop, akRight]
+      BevelOuter = bvNone
       TabOrder = 5
-      OnLinkClick = LbDigaoDalpiazLinkClick
+      object LbVersion: TLabel
+        Left = 8
+        Top = 8
+        Width = 123
+        Height = 13
+        Caption = 'Component Installer 3.0'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clGreen
+        Font.Height = -11
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+      end
+      object LbDigaoDalpiaz: TLinkLabel
+        Left = 8
+        Top = 24
+        Width = 76
+        Height = 17
+        Caption = '<a href="https://digaodalpiaz.com">Dig'#227'o Dalpiaz</a>'
+        TabOrder = 0
+        OnLinkClick = LbDigaoDalpiazLinkClick
+      end
     end
   end
 end
