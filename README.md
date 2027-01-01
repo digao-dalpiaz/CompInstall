@@ -19,6 +19,7 @@
   - Added support for Delphi 13 Florence.
   - Added package compilation targets for Win64 Modern, Linux 64-bit, Android 32-bit and 64-bit, iOS 64-bit, and macOS 64-bit.
   - Added INI version 3 with a `Platforms` setting and kept compatibility with older INI versions.
+  - Added an optional package-level `DelphiVersions` setting to limit a package to specific Delphi versions.
   - Removed the `Packages` setting; package sections are detected automatically by their `P_` prefix.
 
 - 02/20/2024 (Version 2.6)
